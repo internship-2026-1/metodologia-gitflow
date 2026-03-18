@@ -8,9 +8,9 @@ def hola_mundo(request):
     env = os.getenv('ENV_TYPE', 'feature')
     
     mensajes = {
-        'prod': '🚀 Estás en el Entorno de PRODUCCIÓN (Simulado)',
-        'test': '🧪 Estás en el Entorno de TESTING (Develop)',
-        'feature': '🛠️ Estás en una Rama de FEATURE'
+        'prod': '🚀 Estás en el Entorno de PRODUCCIÓN (Simulado) prueba',
+        'test': '🧪 Estás en el Entorno de TESTING (Develop) prueba',
+        'feature': '🛠️ Estás en una Rama de FEATURE prueba'
     }
 
     return Response({
