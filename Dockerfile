@@ -7,7 +7,11 @@ ENV PYTHONUNBUFFERED 1
 WORKDIR /app
 
 # Instalamos git y dependencias de sistema para psycopg2 (si usaras DB)
-RUN apt-get update && apt-get install -y git && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y \
+    git \
+    gcc \
+    python3-dev \
+    && rm -rf /var/lib/apt/lists/*
 
 ARG REPO_URL
 ARG BRANCH=main
@@ -19,11 +23,13 @@ ENV ENV_TYPE=${ENV_TYPE}
 # Clonar la rama específica
 RUN git clone --single-branch --branch ${BRANCH} ${REPO_URL} .
 
-# Instalar dependencias de Django
+RUN echo "Contenido de /app:" && ls -R /app
+
+# Actualizamos pip e instalamos
+RUN pip install --no-cache-dir --upgrade pip
 RUN pip install --no-cache-dir -r requirements.txt
 
 EXPOSE 8000
 
 # Script de arranque (migraciones y server)
-CMD python manage.py migrate && \
-    python manage.py runserver 0.0.0.0:8000
+CMD python manage.py runserver 0.0.0.0:8000
